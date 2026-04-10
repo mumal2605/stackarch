@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StackArch</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: 0.3s;
+}
+
+body {
+  background: linear-gradient(135deg, #0d0d14, #1a0a2e);
+  color: white;
+}
+
+/* LIGHT MODE */
+body.light {
+  background: #f8f7ff;
+  color: #1a0a2e;
+}
+
+/* TOGGLE */
+.toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: radial-gradient(circle at top, #ff5088 0%, #1a0a2e 40%, #0d0d14 100%);
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #ff8a3d;
+}
+
+.hero p {
+  opacity: 0.7;
+}
+
+/* BOT WRAPPER */
+.bot-wrapper {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 20px auto;
+}
+
+/* BOT */
+.bot {
+  width: 100px;
+  height: 100px;
+  margin: 25px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff8a3d, #ff5088 60%, #ff2e6e);
+  position: relative;
+  animation: float 4s infinite ease-in-out;
+  box-shadow: 0 0 50px #ff5088, 0 0 80px #ff8a3d;
+}
+
+.bot::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  animation: spin 6s linear infinite;
+}
+
+.bot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+  animation: pulse 3s infinite;
+}
+
+/* ORBIT */
+.orbit {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  animation: orbitSpin 8s linear infinite;
+}
+
+/* ROCKET */
+.rocket {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #ff8a3d, #ff5088, #ff2e6e);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  box-shadow: 0 0 20px #ff5088;
+}
+
+.rocket::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 10px;
+  background: linear-gradient(90deg, #ff5088, transparent);
+  top: 5px;
+  left: -25px;
+  border-radius: 10px;
+}
+
+/* ANIMATIONS */
+@keyframes float {
+  50% { transform: translateY(-15px); }
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+@keyframes orbitSpin {
+  100% { transform: rotate(360deg); }
+}
+
+/* FORM */
+.form {
+  background: #f8f7ff;
+  color: black;
+  padding: 40px;
+  text-align: center;
+}
+
+body.light .form {
+  background: white;
+}
+
+select, button {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+button {
+  background: linear-gradient(135deg, #ff5088, #ff8a3d);
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(255, 80, 136, 0.5);
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* RESULTS */
+.results {
+  display: none;
+  padding: 40px;
+}
+
+.card {
+  background: rgba(255, 80, 136, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 80, 136, 0.2);
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 16px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #ff5088;
+  box-shadow: 0 10px 30px rgba(255, 80, 136, 0.3);
+}
+
+body.light .card {
+  background: white;
+  border: 1px solid #eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleTheme()">🌙</div>
+
+<section class="hero">
+  <div class="bot-wrapper">
+    <div class="orbit">
+      <div class="rocket"></div>
+    </div>
+    <div class="bot"></div>
+  </div>
+
+  <h1>Build Your Startup Stack Like a Pro</h1>
+  <p>Stop guessing. Get battle-tested tech decisions instantly.</p>
+</section>
+
+<section class="form">
+  <h2>Select Your Startup</h2>
+
+  <select id="stage">
+    <option value="Idea">Idea</option>
+    <option value="MVP">MVP</option>
+    <option value="Growth">Growth</option>
+    <option value="Scale">Scale</option>
+  </select>
+
+  <select id="sector">
+    <option value="Edtech">Edtech</option>
+    <option value="Fintech">Fintech</option>
+    <option value="E-commerce">E-commerce</option>
+    <option value="SaaS">SaaS</option>
+    <option value="Healthtech">Healthtech</option>
+    <option value="B2B">B2B</option>
+  </select>
+
+  <br>
+  <button onclick="generate()">Get Recommendation</button>
+</section>
+
+<section class="results" id="results">
+  <h2>Your Stack</h2>
+
+  <div class="card" id="stack"></div>
+  <div class="card" id="india"></div>
+  <div class="card" id="cost"></div>
+  <div class="card" id="flag"></div>
+  <div class="card" id="contra"></div>
+  <div class="card" id="proof"></div>
+</section>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+
+const DATABASE = {
+  "Idea-Edtech": {
+    stack: "Vanilla JS, Firebase, Firestore, Vercel",
+    india: "UPI via Razorpay",
+    cost: "₹0–₹1500/month",
+    flag: "Firebase lock-in risk",
+    contra: "Use Firebase for MVP speed",
+    proof: "https://engineering.razorpay.com/"
+  },
+
+  "MVP-Fintech": {
+    stack: "React, Django, PostgreSQL, AWS",
+    india: "Aadhaar eKYC",
+    cost: "₹1500–₹3000/month",
+    flag: "Compliance complexity",
+    contra: "Django better than Node for security",
+    proof: "https://zerodha.tech/blog/scaling-with-simplicity/"
+  },
+
+  "Growth-E-commerce": {
+    stack: "Next.js, Laravel, MySQL",
+    india: "GSTIN API",
+    cost: "₹3000–₹7000/month",
+    flag: "Data inconsistency risk",
+    contra: "Laravel scales well",
+    proof: "https://himalayas.app/companies/lenskart/tech-stack"
+  },
+
+  "Growth-SaaS": {
+    stack: "React, Go, PostgreSQL",
+    india: "UPI subscriptions",
+    cost: "₹7000–₹15000/month",
+    flag: "Go learning curve",
+    contra: "Go gives better performance",
+    proof: "https://engineering.razorpay.com/"
+  },
+
+  "Scale-Healthtech": {
+    stack: "React, Java Spring Boot, Cassandra",
+    india: "ABDM integration",
+    cost: "₹20000+/month",
+    flag: "High infra complexity",
+    contra: "Avoid microservices early",
+    proof: "https://enlyft.com/tech/company/byjus.com"
+  },
+
+  "Idea-B2B": {
+    stack: "No-code, Airtable, Vercel",
+    india: "UPI payments",
+    cost: "₹0–₹2000/month",
+    flag: "Limited flexibility",
+    contra: "No-code validates faster",
+    proof: "https://www.nawgati.com/"
+  }
+};
+
+function generate() {
+  const stage = document.getElementById("stage").value;
+  const sector = document.getElementById("sector").value;
+
+  let key = stage + "-" + sector;
+  if (!DATABASE[key]) key = "Idea-Edtech";
+
+  const d = DATABASE[key];
+
+  document.getElementById("stack").innerHTML = "<b>Stack:</b> " + d.stack;
+  document.getElementById("india").innerHTML = "<b>🇮🇳 India Layer:</b> " + d.india;
+  document.getElementById("cost").innerHTML = "<b>💰 Cost:</b> " + d.cost;
+  document.getElementById("flag").innerHTML = "🚩 " + d.flag;
+  document.getElementById("contra").innerHTML = "💡 " + d.contra;
+  document.getElementById("proof").innerHTML =
+    "<b>Proof:</b> <a href='" + d.proof + "' target='_blank'>View Source</a>";
+
+  document.getElementById("results").style.display = "block";
+  window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
